@@ -1,0 +1,5 @@
+---
+CompileFlags:
+  Compiler: C:/msys64/ucrt64/bin/g++.exe
+  Add: [-std=c++17, -Dmhnd01s, -I., --target=x86_64-w64-mingw32]
+...

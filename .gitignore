@@ -1,11 +1,7 @@
 *.gch
-
-bits/stdc++
+*.exe
 .cache
-.idea
 .venv
-/build
-/cmake-build-fast
 main
 val
 gen

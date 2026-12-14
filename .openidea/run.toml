@@ -1,0 +1,37 @@
+[[configurations]]
+id = "user:cp-run"
+name = "CP Run"
+kind = "shell"
+command = "cmd.exe"
+args = ["/c", ".openidea\\cp-run.cmd"]
+
+[[configurations]]
+id = "user:cp-run-o2"
+name = "CP Run (-O2)"
+kind = "shell"
+command = "cmd.exe"
+args = ["/c", "g++ -std=c++17 -O2 -pipe -w -Dmhnd01s -fuse-ld=lld -I. -o .openidea\\main.exe main.cpp && .openidea\\main.exe < in > out && echo [OK -O2] main.cpp < in > out"]
+
+[[configurations]]
+id = "user:cp-debug-build"
+name = "CP Debug Build"
+kind = "shell"
+command = "cmd.exe"
+args = ["/c", "taskkill /F /IM main.exe >nul 2>&1 & g++ -std=c++17 -O0 -g -ggdb -pipe -w -Dmhnd01s -fuse-ld=lld -I. -o .openidea\\main.exe main.cpp"]
+
+[[configurations]]
+id = "user:cp-debug"
+name = "CP Debug"
+kind = "program"
+command = 'C:\Users\mohan\Documents\icpc\.openidea\main.exe'
+debug-adapter = "gdb"
+params = { arguments = "", program = 'C:\Users\mohan\Documents\icpc\.openidea\main.exe' }
+target = ""
+before-launch = [{ kind = "run", target = "user:cp-debug-build" }]
+
+[[configurations]]
+id = "user:cp-rebuild-pch"
+name = "CP Rebuild PCH"
+kind = "shell"
+command = "cmd.exe"
+args = ["/c", "g++ -std=c++17 -O0 -pipe -w -Dmhnd01s -g0 -I. bits/stdc++.h -o bits/stdc++.h.gch && echo [OK] Rebuilt bits/stdc++.h.gch"]
