@@ -10,7 +10,7 @@ signed main() {
     cin.tie(0)->sync_with_stdio(0);
     cin.exceptions(cin.failbit);
     int t = 1;
-//    cin >> t;
+    cin >> t;
     while(t--) {
         solve();
         if(t) cout << '\n';
@@ -18,5 +18,9 @@ signed main() {
 }
 
 void solve() {
-    cout << "test test test";   
+    int n; string s; cin >> n >> s;
+    vector<int> v(n);
+    iota(v.begin(), v.end(), 0);
+    for (auto &i : v) i = i+2;
+    print(s, n, s);
 }

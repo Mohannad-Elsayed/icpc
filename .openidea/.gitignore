@@ -3,3 +3,11 @@
 /changelists.json
 /run.local.toml
 /main.exe
+/main.o
+/stdc++.pch
+/stdc++_dbg.pch
+/cp-debug-io.o
+/cp-run.exe
+/cp-daemon.exe
+/jit_tmp_*.hpp
+/jit_warmup.hpp

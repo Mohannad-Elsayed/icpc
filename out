@@ -1,1 +1,5 @@
-test test test
+[s, n, s]: "abbc" 3 "abbc"
+
+[s, n, s]: "aaaa" 3 "aaaa"
+
+[s, n, s]: "aabbb" 4 "aabbb"

@@ -255,14 +255,14 @@ auto to_string(const Container& c) -> decltype(c.begin(), c.end(), string());
 template<typename T, size_t N> 
 string to_string(const array<T, N>& a);
 
-string to_string(char c) { return string(1, c); }
-string to_string(bool b) { return b ? "T" : "F"; }
-string to_string(string s) { return "\""+s+"\""; }
+inline string to_string(char c) { return string(1, c); }
+inline string to_string(bool b) { return b ? "T" : "F"; }
+inline string to_string(string s) { return "\""+s+"\""; }
 template<typename T> string to_string(complex<T> x) {return "(" + to_string(x.real()) + ", " + to_string(x.imag()) + ")"; }
 template<typename A, typename B> string to_string(pair<A,B> p) {
     return "("+to_string(p.first)+", "+to_string(p.second)+")";
 }
-string to_string(const char* s) { return string(s); }
+inline string to_string(const char* s) { return string(s); }
 
 template<typename Container>
 auto to_string(const Container& c) -> decltype(c.begin(), c.end(), string()) {
@@ -315,7 +315,7 @@ template<size_t N> string to_string(bitset<N> b) {
     return to_string(b.to_string());
 }
 
-void debug_out() { cout << "\n"; }
+inline void debug_out() { cout << "\n"; }
 
 template<typename H, typename... T>
 void debug_out(H&& h, T&&... t) {
